@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>addEventListener</h1>
+    <button id="btn">Click</button>
+    <p id="meassage">Waiting for click... <span style="display: none;">Hello</span></p>
+
+    <script>
+        //syntax
+        //element.addeventlistener(evevt,function)
+
+        let btn = document.querySelector('#btn');
+
+        let message = document.querySelector('#meassage');
+
+        console.log("innerText :" , message.innertext);
+        console.log("textcontent :" , message.textContent);
+        
+        
+        btn.addEventListener('click',function(){
+            meassage.textContent = "Hello HeinLearn.";
+        })
+    </script>
+</body>
+</html>
