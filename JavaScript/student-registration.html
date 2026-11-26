@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document</title>
+</head>
+
+<body>
+  <h1>Student Registration</h1>
+
+  <div id="add-student">
+    <h2>Add Student</h2>
+    <label for="name">Name</label>
+    <input type="text" id="name" />
+    <br /><br />
+    <label for="email">Email</label>
+    <input type="text" id="email" />
+    <br /><br />
+    <label for="phone">Phone</label>
+    <input type="text" id="phone" />
+    <br /><br />
+    <label for="year">Year</label>
+    <select name="" id="year">
+      <option value="">Choose Your Year</option>
+      <option value="First">First Year</option>
+      <option value="Second">Second Year</option>
+      <option value="Third">Third Year</option>
+    </select>
+    <br /><br />
+    <button id="addBtn">Add Student</button>
+  </div>
+
+  <h2>Student Lists</h2>
+  <table border="1" cellspacing="0" cellpadding="25">
+    <thead>
+      <tr>
+        <th>No.</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Year</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+
+  <script>
+    //All Element select
+    const nameInput = document.querySelector("#name");
+    const emailInput = document.querySelector("#email");
+    const phoneInput = document.querySelector("#phone");
+    const yearInput = document.querySelector("#year");
+    const addBtn = document.querySelector("#addBtn");
+    const tbody = document.querySelector("#tbody");
+
+    addBtn.addEventListener("click", function () {
+      const name = nameInput.value;
+      const email = emailInput.value;
+      const phone = phoneInput.value;
+      const year = yearInput.value;
+
+      console.log(name, email, phone, year);
+
+      const student = {
+        name: name,
+        email: email,
+        phone: phone,
+        year: year,
+      }
+
+      const studentData = localStorage.getItem("MyStudents");
+
+      let studentArray;
+      if (studentData === null) {
+        studentArray = [];
+      } else {
+        studentArray = JSON.parse(studentData);
+      }
+
+      studentArray.push(student);
+
+      const studentString = JSON.stringify(studentArray);
+      localStorage.setItem("MyStudents", studentString);
+    })
+    getData();
+    function getData() {
+      
+      const studentData = localStorage.getItem('MyStudents');
+      if (studentData) {
+        const studentArray = JSON.parse(studentData);
+
+        tbody.innerHTML = "";
+
+        let j = 1;
+        //j++ = j+1
+        //j++ ,++j
+
+        studentArray.forEach(function (value , index) {
+          console.log(value);
+          console.log(value.name);
+
+          const tr = document.createElement('tr');
+          console.log(tr);
+
+          tr.innerHTML = `
+            <td>${j++}</td>
+            <td>${value.name}</td>
+            <td>${value.email}</td>
+            <td>${value.phone}</td>
+            <td>${value.year}</td>
+            <td>
+              <button class="delete" data-key="${index}">Delete</button>
+              <button>Edit</button>
+              </td>
+            `;
+
+            tbody.appendChild(tr);
+
+        })
+      }
+    }
+
+    tbody.addEventListener('click',function(event){
+      console.log(event.target);
+
+      const target =event.target;
+
+      console.log(target.classList.contains('delete'));
+
+      if(target.classList.contains('delete')){
+        let deleteKey = target.dataset.key;
+
+        let ans = confirm("Are you sure delete");
+        console.log(ans);
+
+        if(ans){
+          let studentData = localStorage.getItem("MyStudents");
+
+          if(studentData){
+            let studentArray = JSON.parse(studentData);
+
+            studentArray.splice (deleteKey,1);
+
+            let studentString = JSON.stringify(studentArray);
+            localStorage.setItem("MyStudents",studentString);
+
+            getData();
+          }
+        }
+        
+      }
+      
+      
+    })
+  </script>
+</body>
+
+</html>

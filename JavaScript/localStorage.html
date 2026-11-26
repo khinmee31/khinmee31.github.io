@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" name="" id="name" placeholder="Enter your name">
+    <input type="text" name="" id="age" placeholder="Enter your age">
+    <button id="save">Save</button>
+    <button id="get-user">Get User</button>
+    <p id="result"></p>
+
+    <script>
+        const nameInput = document.querySelector('#name');
+        const ageInput = document.querySelector('#age');
+        const save = document.querySelector('#save');
+        const getUser = document.querySelector('#get-user');
+        const result = document.querySelector('#result');
+
+        save.addEventListener('click',function(){
+            const name = nameInput.value;
+            const age = ageInput.value;
+            console.log(name,age);
+
+            const user = {
+                userName : name,
+                userAge : age,
+            }
+            console.log(user);
+            
+            //localStorage ka String pl accept
+            //Js object ko JSON string change
+
+            const jsonData = JSON.stringify(user);
+            console.log(jsonData);
+
+            localStorage.setItem("userLists", jsonData);
+            
+            
+        })
+
+        getUser.addEventListener('click',function(){
+            const userData = localStorage.getItem("userLists");
+
+            if(userData !== null){
+                //JSON string ko JSON Object pyn change
+                const users = JSON.parse(userData);
+                console.log(users);
+                console.log(users.userName);
+                console.log(users.userAge);
+                result.textContent = "Name is "+users.userName + "and age  is"+users.userAge;
+                
+                
+                
+            }
+        })
+    </script>
+</body>
+</html>
